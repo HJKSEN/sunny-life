@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☀️ 我的夏日人生站</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background: #f0faf0;
+    color: #2d4a2d;
+    line-height: 1.9;
+  }
+
+  .banner {
+    width: 100%;
+    height: 45vh;
+    background: url("banner.jpg") no-repeat center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .banner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,60,20,0.3));
+  }
+
+  .banner-title {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: 2.8rem;
+    font-weight: 500;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  nav {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    padding: 1rem;
+    background: rgba(94, 168, 94, 0.75);
+    backdrop-filter: blur(8px);
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 0 6px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .card-main {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 25px rgba(0, 70, 20, 0.08);
+    backdrop-filter: blur(6px);
+  }
+
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .card-sub {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 6px 20px rgba(0, 70, 20, 0.06);
+    backdrop-filter: blur(6px);
+  }
+
+  h1 {
+    color: #4a8a4a;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    font-size: 2rem;
+  }
+
+  h2 {
+    color: #559e55;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: #7cc47c;
+    border-radius: 2px;
+  }
+
+  p, ul {
+    margin-bottom: 1rem;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+
+  .btn-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background: #7cc47c;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  .btn-more:hover {
+    background: #5ea85e;
+  }
+
+  .music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: none;
+  }
+
+  @media (max-width: 768px) {
+    .banner { height: 35vh; }
+    .banner-title { font-size: 2rem; }
+    nav { margin: 0 1rem 2rem; }
+    .container { margin: 0 1rem 4rem; }
+    .card-grid-3, .card-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" src="bgm.mp3" loop autoplay>
+<button class="music-control" onclick="toggleBGM()">🎵</button>
+
+<div class="banner">
+  <h1 class="banner-title">我的人生，要像夏天一样发光</h1>
+</div>
+
+<nav>
+  <a href="index.html">首页</a>
+  <a href="about.html">关于我</a>
+  <a href="goal.html">目标</a>
+  <a href="doing.html">现在进行时</a>
+  <a href="moment.html">重大节点</a>
+  <a href="wish.html">未来愿望</a>
+</nav>
+
+<div class="container">
+  <div class="card-grid-3">
+    <div class="card-sub">
+      <h2>爱好</h2>
+      <p>画画、听音乐、亲近自然，在风与阳光里充电。</p>
+      <a href="#" class="btn-more">了解更多 +</a>
+    </div>
+    <div class="card-sub">
+      <h2>特长</h2>
+      <p>运营、剪辑、写作、做网站，认真且专注。</p>
+      <a href="#" class="btn-more">了解更多 +</a>
+    </div>
+    <div class="card-sub">
+      <h2>性格</h2>
+      <p>温柔坚定，阳光向上，一步一步活成自己喜欢的样子。</p>
+      <a href="#" class="btn-more">了解更多 +</a>
+    </div>
+  </div>
+
+  <div class="card-main">
+    <h1>☀️ 欢迎来到我的夏日人生站</h1>
+    <p>这里有风、有光、有绿意，也有我慢慢生长的痕迹。</p>
+    <p>我相信，每一步都在向着光，每一天都在变得更明亮。</p>
+    <p>生机盎然，熠熠生辉——这就是我想要的人生。</p>
+  </div>
+
+  <div class="card-grid-2">
+    <div class="card-sub">
+      <h2>信息资料</h2>
+      <ul>
+        <li>MBTI：INFJ</li>
+        <li>职业：运营/剪辑/内容创作</li>
+        <li>目标：存钱买房，自律成长</li>
+        <li>态度：向阳而生，慢慢发光</li>
+      </ul>
+      <a href="#" class="btn-more">查看更多 +</a>
+    </div>
+    <div class="card-sub">
+      <h2>生活日常</h2>
+      <ul>
+        <li>今天也有好好工作、好好生活</li>
+        <li>有在坚持运动，认真变美</li>
+        <li>看到好看的树和阳光会很开心</li>
+        <li>慢慢攒钱，为未来努力</li>
+      </ul>
+      <a href="#" class="btn-more">记录更多 +</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const bgm = document.getElementById('bgm');
+  let playing = true;
+
+  document.addEventListener('click', () => {
+    if (playing) bgm.play();
+  }, { once: true });
+
+  function toggleBGM() {
+    playing ? bgm.pause() : bgm.play();
+    playing = !playing;
+  }
+</script>
+
+</body>
+</html>
